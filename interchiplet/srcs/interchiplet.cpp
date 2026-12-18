@@ -447,6 +447,10 @@ int main(int argc, const char* argv[]) {
 
     // Load benchmark configuration.
     BenchmarkConfig configs(options.m_bench);
+    if (configs.m_phase2_proc_cfg_list.empty()) {
+        spdlog::error("Benchmark configuration requires at least one phase2 process.");
+        return EXIT_FAILURE;
+    }
     spdlog::info("Load benchmark configuration from {}.", options.m_bench);
 
     // Get start time of simulation.
